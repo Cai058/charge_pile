@@ -1,0 +1,6 @@
+目标文件:E:\APP_GD32_PB820_0512\Project\DGS_S06X_V1.3.1.bin   大小:0x000460B8
+各部分大小如下:
+
+索引                        文件名                                            大小              偏移量            强制插入
+ 1      E:\PB820_BOOT_GD32F450\Project\output_IAP.bin                       0x00008C80        0x00000000             否
+ 2      E:\APP_GD32_PB820_0512\Project\output.bin                           0x000360B8        0x00010000             否

@@ -1,0 +1,13 @@
+.\flash\obj\inflate.o: ..\..\Module\ZLIB\inflate.c
+.\flash\obj\inflate.o: ..\..\Module\ZLIB\zutil.h
+.\flash\obj\inflate.o: ..\..\Module\ZLIB\zlib.h
+.\flash\obj\inflate.o: ..\..\Module\ZLIB\zconf.h
+.\flash\obj\inflate.o: C:\Users\imwan\AppData\Local\Keil_v5\ARM\ARMCC\Bin\..\include\stdlib.h
+.\flash\obj\inflate.o: C:\Users\imwan\AppData\Local\Keil_v5\ARM\ARMCC\Bin\..\include\stddef.h
+.\flash\obj\inflate.o: C:\Users\imwan\AppData\Local\Keil_v5\ARM\ARMCC\Bin\..\include\limits.h
+.\flash\obj\inflate.o: C:\Users\imwan\AppData\Local\Keil_v5\ARM\ARMCC\Bin\..\include\stdarg.h
+.\flash\obj\inflate.o: C:\Users\imwan\AppData\Local\Keil_v5\ARM\ARMCC\Bin\..\include\string.h
+.\flash\obj\inflate.o: ..\..\Module\ZLIB\inftrees.h
+.\flash\obj\inflate.o: ..\..\Module\ZLIB\inflate.h
+.\flash\obj\inflate.o: ..\..\Module\ZLIB\inffast.h
+.\flash\obj\inflate.o: ..\..\Module\ZLIB\inffixed.h

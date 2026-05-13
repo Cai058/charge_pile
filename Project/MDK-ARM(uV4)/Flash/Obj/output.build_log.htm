@@ -1,0 +1,245 @@
+<html>
+<body>
+<pre>
+<h1>µVision Build Log</h1>
+<h2>Tool Versions:</h2>
+IDE-Version: ¦ÌVision V5.40.0.0
+Copyright (C) 2024 ARM Ltd and ARM Germany GmbH. All rights reserved.
+License Information: 1 Lexi, 1, LIC=03C6R-KW7UV-MMT9I-T948Q-7PG1K-PEZBI
+ 
+Tool Versions:
+Toolchain:       MDK-ARM Plus  Version: 5.40.0.3
+Toolchain Path:  E:\download\Keil_v5\ARM\ARMCC\Bin
+C Compiler:      Armcc.exe V5.06 update 7 (build 960)
+Assembler:       Armasm.exe V5.06 update 7 (build 960)
+Linker/Locator:  ArmLink.exe V5.06 update 7 (build 960)
+Library Manager: ArmAr.exe V5.06 update 7 (build 960)
+Hex Converter:   FromElf.exe V5.06 update 7 (build 960)
+CPU DLL:         SARMCM3.DLL V5.40.0.3
+Dialog DLL:      DCM.DLL V1.17.5.0
+Target DLL:      CMSIS_AGDI.dll V1.33.18.0
+Dialog DLL:      TCM.DLL V1.56.4.0
+ 
+<h2>Project:</h2>
+D:\SUSTech\Research\project\Robot\RL-ARM\Project\MDK-ARM(uV4)\project.uvprojx
+Project File Date:  03/24/2026
+
+<h2>Output:</h2>
+*** Using Compiler 'V5.06 update 7 (build 960)', folder: 'E:\download\Keil_v5\ARM\ARMCC\Bin'
+Rebuild target 'GD32_RTX_S03X'
+compiling Retarget.c...
+compiling File_Config.c...
+compiling RTX_Conf_CM.c...
+compiling TaskFeedWatchdog.c...
+compiling stm32f4flash.c...
+compiling TaskCalibrationTime.c...
+compiling main.c...
+..\..\API\inc\listen485Handle.h(18): warning:  #47-D: incompatible redefinition of macro "UINT32_MAX"  (declared at line 129 of "E:\download\Keil_v5\ARM\ARMCC\Bin\..\include\stdint.h")
+  #define UINT32_MAX  0xFFFFFFFF
+..\..\API\inc\listen485Handle.h(267): warning:  #65-D: expected a ";"
+  } ChargInfo;
+..\..\User\main.c(462): warning:  #167-D: argument of type "volatile uint16_t *" is incompatible with parameter of type "void *"
+  		memset(ADC_ConvertedValue,0.0f,sizeof(ADC_ConvertedValue));
+..\..\User\main.c: 3 warnings, 0 errors
+compiling SystemTask.c...
+..\..\API\inc\listen485Handle.h(18): warning:  #47-D: incompatible redefinition of macro "UINT32_MAX"  (declared at line 129 of "E:\download\Keil_v5\ARM\ARMCC\Bin\..\include\stdint.h")
+  #define UINT32_MAX  0xFFFFFFFF
+..\..\API\inc\listen485Handle.h(267): warning:  #65-D: expected a ";"
+  } ChargInfo;
+..\..\User\SystemTask.c(20): warning:  #177-D: variable "AppTaskEventStk"  was declared but never referenced
+  static uint64_t	AppTaskEventStk[4096/8] ;					//__attribute__((at(0x10000000+1024*24)));     //4K 
+..\..\User\SystemTask.c(25): warning:  #177-D: variable "AppTask_485_Stk"  was declared but never referenced
+  static uint64_t AppTask_485_Stk[4096/8];// hzl 9.26
+..\..\User\SystemTask.c: 4 warnings, 0 errors
+compiling TaskLCD.c...
+compiling TaskSaveDeviceData.c...
+..\..\API\inc\listen485Handle.h(18): warning:  #47-D: incompatible redefinition of macro "UINT32_MAX"  (declared at line 129 of "E:\download\Keil_v5\ARM\ARMCC\Bin\..\include\stdint.h")
+  #define UINT32_MAX  0xFFFFFFFF
+..\..\API\inc\listen485Handle.h(267): warning:  #65-D: expected a ";"
+  } ChargInfo;
+..\..\Task\src\TaskSaveDeviceData.c(38): warning:  #177-D: variable "count"  was declared but never referenced
+  	static int count=0,savecount=1,saveharmcount=0,savefilecount=0;
+..\..\Task\src\TaskSaveDeviceData.c(38): warning:  #177-D: variable "savecount"  was declared but never referenced
+  	static int count=0,savecount=1,saveharmcount=0,savefilecount=0;
+..\..\Task\src\TaskSaveDeviceData.c(38): warning:  #177-D: variable "saveharmcount"  was declared but never referenced
+  	static int count=0,savecount=1,saveharmcount=0,savefilecount=0;
+..\..\Task\src\TaskSaveDeviceData.c(38): warning:  #177-D: variable "savefilecount"  was declared but never referenced
+  	static int count=0,savecount=1,saveharmcount=0,savefilecount=0;
+..\..\Task\src\TaskSaveDeviceData.c(380): warning:  #177-D: variable "i"  was declared but never referenced
+  	static u8 i=0;
+..\..\Task\src\TaskSaveDeviceData.c: 7 warnings, 0 errors
+compiling TaskOperation_485.c...
+..\..\API\inc\listen485Handle.h(18): warning:  #47-D: incompatible redefinition of macro "UINT32_MAX"  (declared at line 129 of "E:\download\Keil_v5\ARM\ARMCC\Bin\..\include\stdint.h")
+  #define UINT32_MAX  0xFFFFFFFF
+..\..\API\inc\listen485Handle.h(267): warning:  #65-D: expected a ";"
+  } ChargInfo;
+..\..\Task\src\TaskOperation_485.c(237): warning:  #177-D: variable "systick"  was declared but never referenced
+  	uint32_t systick = 0; 
+..\..\Task\src\TaskOperation_485.c(238): warning:  #177-D: variable "DoubleTemp"  was declared but never referenced
+  	int DoubleTemp=0;//ï¿½ï¿½ï¿½Ú´ï¿½Å±ï¿½ï¿½ï¿½ï¿½ï¿?
+..\..\Task\src\TaskOperation_485.c: 4 warnings, 0 errors
+compiling TaskADScope.c...
+..\..\Task\src\TaskADScope.c(774): warning:  #186-D: pointless comparison of unsigned integer with zero
+  	if(start_wave_num<=(MAXWAVE-Wave_counts)&& (start_wave_num>=0)) 
+..\..\Task\src\TaskADScope.c(831): warning:  #550-D: variable "overFlag"  was set but never used
+  	u8 overFlag=0;
+..\..\Task\src\TaskADScope.c: 2 warnings, 0 errors
+compiling TaskEventRecord.c...
+..\..\Task\src\TaskEventRecord.c(100): warning:  #550-D: variable "saveAIDOTime"  was set but never used
+  	u32 saveAIDOTime =0;
+..\..\Task\src\TaskEventRecord.c(101): warning:  #177-D: variable "saveSOEcnter"  was declared but never referenced
+  	static u8 saveSOEcnter=0;
+..\..\Task\src\TaskEventRecord.c(102): warning:  #177-D: variable "ret"  was declared but never referenced
+  	u8 ret[3]={0};
+..\..\Task\src\TaskEventRecord.c(1635): warning:  #177-D: variable "Wave_cnt"  was declared but never referenced
+  	int Wave_cnt=0;
+..\..\Task\src\TaskEventRecord.c(1636): warning:  #177-D: variable "CntArr"  was declared but never referenced
+  	float CntArr[29]={0};
+..\..\Task\src\TaskEventRecord.c(190): warning:  #177-D: function "SaveSOERecogU"  was declared but never referenced
+  static int SaveSOERecogU(char * Phase)
+..\..\Task\src\TaskEventRecord.c(305): warning:  #177-D: function "Save_SOE_AnDian"  was declared but never referenced
+  static int Save_SOE_AnDian(void)////by zl 0716
+..\..\Task\src\TaskEventRecord.c(1738): warning:  #177-D: function "Cal_RU_Power"  was declared but never referenced
+  static void Cal_RU_Power(void)
+..\..\Task\src\TaskEventRecord.c: 8 warnings, 0 errors
+compiling TaskDebugUART.c...
+..\..\Task\src\TaskDebugUART.c(353): warning:  #167-D: argument of type "u8 *" is incompatible with parameter of type "char *"
+  				ret=MCTDOperation(MCTDWRITE,Pb820MCTD);
+..\..\Task\src\TaskDebugUART.c(1456): warning:  #167-D: argument of type "uint8_t *" is incompatible with parameter of type "const char *"
+  		memcpy(RecArr485,g_t485Buff.RxBuf,strlen(g_t485Buff.RxBuf));	
+..\..\Task\src\TaskDebugUART.c(1457): warning:  #167-D: argument of type "uint8_t *" is incompatible with parameter of type "const char *"
+  		uart6TxData(RecArr485,strlen(g_t485Buff.RxBuf));	
+..\..\Task\src\TaskDebugUART.c(1465): warning:  #167-D: argument of type "uint8_t *" is incompatible with parameter of type "const char *"
+  			memcpy(RecArr232,g_t232Buff.RxBuf,strlen(g_t232Buff.RxBuf));////by cph 0709
+..\..\Task\src\TaskDebugUART.c(1466): warning:  #167-D: argument of type "uint8_t *" is incompatible with parameter of type "const char *"
+  			ret=memcmp(RecArr485,RecArr232,strlen(g_t232Buff.RxBuf)); 
+..\..\Task\src\TaskDebugUART.c: 5 warnings, 0 errors
+compiling TaskRecognition.c...
+compiling TaskGprsSendRecv.c...
+..\..\API\inc\listen485Handle.h(18): warning:  #47-D: incompatible redefinition of macro "UINT32_MAX"  (declared at line 129 of "E:\download\Keil_v5\ARM\ARMCC\Bin\..\include\stdint.h")
+  #define UINT32_MAX  0xFFFFFFFF
+..\..\API\inc\listen485Handle.h(267): warning:  #65-D: expected a ";"
+  } ChargInfo;
+..\..\Task\src\TaskGprsSendRecv.c(300): warning:  #223-D: function "GetCP56Time2aFunc" declared implicitly
+  				GetCP56Time2aFunc( charginfo.endtime, sizeof(charginfo.endtime) ) ;   
+..\..\Task\src\TaskGprsSendRecv.c(319): warning:  #223-D: function "is_float_invalid" declared implicitly
+  			if ( is_float_invalid(atm90e36ElecValue.kwhttli) || atm90e36ElecValue.kwhttli < 0.0f || atm90e36ElecValue.kwhttli > MAX_LEGAL_KWH ) 
+..\..\Task\src\TaskGprsSendRecv.c(357): warning:  #223-D: function "relayPwrOff" declared implicitly
+  			relayPwrOff();
+..\..\Task\src\TaskGprsSendRecv.c(418): warning:  #223-D: function "GetCP56Time2aFunc" declared implicitly
+  					GetCP56Time2aFunc( charginfo.startime, sizeof(charginfo.startime) ) ;  
+..\..\Task\src\TaskGprsSendRecv.c(421): warning:  #223-D: function "is_float_invalid" declared implicitly
+  					if ( is_float_invalid(atm90e36ElecValue.kwhttli) || atm90e36ElecValue.kwhttli < 0.0f || atm90e36ElecValue.kwhttli > MAX_LEGAL_KWH ) 
+..\..\Task\src\TaskGprsSendRecv.c(441): warning:  #223-D: function "GetCP56Time2aFunc" declared implicitly
+  					GetCP56Time2aFunc( charginfo.startime, sizeof(charginfo.startime) ) ; 
+..\..\Task\src\TaskGprsSendRecv.c(469): warning:  #223-D: function "relayPwrOff" declared implicitly
+  					relayPwrOff() ;
+..\..\Task\src\TaskGprsSendRecv.c(501): warning:  #223-D: function "relayPwrOff" declared implicitly
+  						relayPwrOff();
+..\..\Task\src\TaskGprsSendRecv.c(122): warning:  #177-D: variable "staCnt"  was declared but never referenced
+  	u16 staCnt = 1;
+..\..\Task\src\TaskGprsSendRecv.c(123): warning:  #177-D: variable "data_day"  was declared but never referenced
+  	u8 cnt[6] = {0} , cntNumber = 0 , cyc_cnt = 0 , data_day = 0 ;
+..\..\Task\src\TaskGprsSendRecv.c(124): warning:  #177-D: variable "len"  was declared but never referenced
+  	u16 len = 0, freeBufSize, failCnt = 0, failCloesCnt = 0 ;
+..\..\Task\src\TaskGprsSendRecv.c(124): warning:  #177-D: variable "freeBufSize"  was declared but never referenced
+  	u16 len = 0, freeBufSize, failCnt = 0, failCloesCnt = 0 ;
+..\..\Task\src\TaskGprsSendRecv.c(124): warning:  #177-D: variable "failCnt"  was declared but never referenced
+  	u16 len = 0, freeBufSize, failCnt = 0, failCloesCnt = 0 ;
+..\..\Task\src\TaskGprsSendRecv.c(124): warning:  #177-D: variable "failCloesCnt"  was declared but never referenced
+  	u16 len = 0, freeBufSize, failCnt = 0, failCloesCnt = 0 ;
+..\..\Task\src\TaskGprsSendRecv.c(126): warning:  #177-D: variable "tmp"  was declared but never referenced
+  	u32 minter_cnt = 0, waittime = 0 , stoptim , tmp ;
+..\..\Task\src\TaskGprsSendRecv.c(128): warning:  #177-D: variable "now_RTCtime"  was declared but never referenced
+  	RTCDateTime now_RTCtime, last_RTCtime ;
+..\..\Task\src\TaskGprsSendRecv.c(128): warning:  #177-D: variable "last_RTCtime"  was declared but never referenced
+  	RTCDateTime now_RTCtime, last_RTCtime ;
+..\..\Task\src\TaskGprsSendRecv.c(649): warning:  #177-D: label "BACK"  was declared but never referenced
+  		BACK:
+..\..\Task\src\TaskGprsSendRecv.c(936): warning:  #223-D: function "MicrocontrollerReboot" declared implicitly
+      MicrocontrollerReboot();
+..\..\Task\src\TaskGprsSendRecv.c(1569): warning:  #223-D: function "_2GTCPTransClose" declared implicitly
+  	ret = _2GTCPTransClose();
+..\..\Task\src\TaskGprsSendRecv.c(1611): warning:  #167-D: argument of type "char *" is incompatible with parameter of type "unsigned char *"
+  		cnt = transport_sendPacketBuffer( attcp , strlen(attcp) );  
+..\..\Task\src\TaskGprsSendRecv.c(1618): warning:  #167-D: argument of type "char *" is incompatible with parameter of type "unsigned char *"
+  		cnt = transport_sendPacketBuffer( attcp , strlen(attcp) ); 
+..\..\Task\src\TaskGprsSendRecv.c(1636): warning:  #177-D: variable "cnt"  was declared but never referenced
+  	 int cnt = 0, i;
+..\..\Task\src\TaskGprsSendRecv.c(1636): warning:  #177-D: variable "i"  was declared but never referenced
+  	 int cnt = 0, i;
+..\..\Task\src\TaskGprsSendRecv.c(1685): warning:  #167-D: argument of type "uint8_t *" is incompatible with parameter of type "const char *"
+  		pDat = (u8 *)strstr( g_NetRxBuffer, "+TCPRECV:" );
+..\..\Task\src\TaskGprsSendRecv.c(1690): warning:  #167-D: argument of type "u8 *" is incompatible with parameter of type "const char *"
+  			len = atoi( pDat + strlen("+TCPRECV:") + 2 );	
+..\..\Task\src\TaskGprsSendRecv.c(1693): warning:  #167-D: argument of type "u8 *" is incompatible with parameter of type "const char *"
+  			pTmp = (u8 *)(strrchr( pDat, ',' ) + 1);
+..\..\Task\src\TaskGprsSendRecv.c(1828): warning:  #940-D: missing return statement at end of non-void function "InqTcpTransMode" 
+  }
+..\..\Task\src\TaskGprsSendRecv.c(1847): warning:  #167-D: argument of type "char *" is incompatible with parameter of type "u8 *"
+  		if ( TcpRecvAck( attcp, sizeof(attcp) ) != 0 ) 
+..\..\Task\src\TaskGprsSendRecv.c(1955): warning:  #177-D: variable "pIP"  was declared but never referenced
+  	char *pIP = "wkk5pqhj.dongtaiyuming.net"; 
+..\..\Task\src\TaskGprsSendRecv.c(1956): warning:  #177-D: variable "pPort"  was declared but never referenced
+  	char *pPort = "48210";
+..\..\Task\src\TaskGprsSendRecv.c(1958): warning:  #177-D: variable "pBRIP"  was declared but never referenced
+  	char *pBRIP = "111627hg4pz02.vicp.fun"; 
+..\..\Task\src\TaskGprsSendRecv.c(1959): warning:  #177-D: variable "pBRPort"  was declared but never referenced
+  	char *pBRPort = "31054";
+..\..\Task\src\TaskGprsSendRecv.c(1963): warning:  #177-D: variable "pIPWR"  was declared but never referenced
+  	char *pIPWR = "192.168.1.25"; 
+..\..\Task\src\TaskGprsSendRecv.c(1964): warning:  #177-D: variable "pPORTWR"  was declared but never referenced
+  	char *pPORTWR = "12100";
+..\..\Task\src\TaskGprsSendRecv.c(1969): warning:  #177-D: variable "pIpXK"  was declared but never referenced
+  	char *pIpXK = "124.71.69.104";
+..\..\Task\src\TaskGprsSendRecv.c(1970): warning:  #177-D: variable "pPortXK"  was declared but never referenced
+  	char *pPortXK = "1883";
+..\..\Task\src\TaskGprsSendRecv.c(2017): warning:  #223-D: function "GPRS_COM4DeInit" declared implicitly
+  	GPRS_COM4DeInit();
+..\..\Task\src\TaskGprsSendRecv.c(781): warning:  #177-D: function "getNextDay"  was declared but never referenced
+  static uint8_t getNextDay(uint8_t currDay, uint8_t currMonth, uint8_t currYear)
+..\..\Task\src\TaskGprsSendRecv.c: 41 warnings, 0 errors
+compiling TaskDiDOAi_Temp.c...
+compiling Task_test_Thread.c...
+compiling TaskAnalysisConf.c...
+..\..\API\inc\listen485Handle.h(18): warning:  #47-D: incompatible redefinition of macro "UINT32_MAX"  (declared at line 129 of "E:\download\Keil_v5\ARM\ARMCC\Bin\..\include\stdint.h")
+  #define UINT32_MAX  0xFFFFFFFF
+..\..\API\inc\listen485Handle.h(267): warning:  #65-D: expected a ";"
+  } ChargInfo;
+..\..\Task\src\TaskAnalysisConf.c(136): warning:  #177-D: variable "tcpstatus_PreState"  was declared but never referenced
+  	u8 tcpstatus_PreState = 0; 
+..\..\Task\src\TaskAnalysisConf.c(137): warning:  #177-D: variable "waittime"  was declared but never referenced
+  	u32 waittime;
+..\..\Task\src\TaskAnalysisConf.c(138): warning:  #177-D: variable "cyc_time"  was declared but never referenced
+  	u16  cyc_time = 90 , cnt = 0; 
+..\..\Task\src\TaskAnalysisConf.c(138): warning:  #177-D: variable "cnt"  was declared but never referenced
+  	u16  cyc_time = 90 , cnt = 0; 
+..\..\Task\src\TaskAnalysisConf.c(310): warning:  #177-D: variable "waittime"  was declared but never referenced
+  	static u32 waittime = 0;
+..\..\Task\src\TaskAnalysisConf.c(360): warning:  #177-D: variable "p_ret"  was declared but never referenced
+  	char *p_ret = NULL ;
+..\..\Task\src\TaskAnalysisConf.c: 8 warnings, 0 errors
+linking...
+Program Size: Code=172608 RO-data=12348 RW-data=1530504 ZI-data=5402636  
+FromELF: creating hex file...
+After Build - User command #1: CopyHex_Flash.bat
+D:\SUSTech\Research\project\Robot\RL-ARM\Project\MDK-ARM(uV4)>copy Flash\Obj\output.hex ..\output(mdk).hex 
+ÒÑ¸´ÖÆ         1 ¸öÎÄ¼þ¡£
+After Build - User command #2: fromelf.exe --bin -o ../output.bin  ./Flash/Obj/output.axf
+".\Flash\Obj\output.axf" - 0 Error(s), 82 Warning(s).
+
+<h2>Software Packages used:</h2>
+
+Package Vendor: Keil
+                http://www.keil.com/pack/Keil.STM32F4xx_DFP.2.13.0.pack
+                Keil::STM32F4xx_DFP@2.13.0
+                STMicroelectronics STM32F4 Series Device Support, Drivers and Examples
+
+<h2>Collection of Component include folders:</h2>
+  E:/download/Keil_v5/ARM/Packs/Keil/STM32F4xx_DFP/2.13.0/Drivers/CMSIS/Device/ST/STM32F4xx/Include
+
+<h2>Collection of Component Files used:</h2>
+Build Time Elapsed:  00:00:06
+</pre>
+</body>
+</html>

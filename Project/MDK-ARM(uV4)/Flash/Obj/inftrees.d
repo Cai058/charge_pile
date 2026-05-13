@@ -1,0 +1,10 @@
+.\flash\obj\inftrees.o: ..\..\Module\ZLIB\inftrees.c
+.\flash\obj\inftrees.o: ..\..\Module\ZLIB\zutil.h
+.\flash\obj\inftrees.o: ..\..\Module\ZLIB\zlib.h
+.\flash\obj\inftrees.o: ..\..\Module\ZLIB\zconf.h
+.\flash\obj\inftrees.o: C:\Users\imwan\AppData\Local\Keil_v5\ARM\ARMCC\Bin\..\include\stdlib.h
+.\flash\obj\inftrees.o: C:\Users\imwan\AppData\Local\Keil_v5\ARM\ARMCC\Bin\..\include\stddef.h
+.\flash\obj\inftrees.o: C:\Users\imwan\AppData\Local\Keil_v5\ARM\ARMCC\Bin\..\include\limits.h
+.\flash\obj\inftrees.o: C:\Users\imwan\AppData\Local\Keil_v5\ARM\ARMCC\Bin\..\include\stdarg.h
+.\flash\obj\inftrees.o: C:\Users\imwan\AppData\Local\Keil_v5\ARM\ARMCC\Bin\..\include\string.h
+.\flash\obj\inftrees.o: ..\..\Module\ZLIB\inftrees.h

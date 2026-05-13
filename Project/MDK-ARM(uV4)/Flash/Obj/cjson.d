@@ -1,0 +1,12 @@
+.\flash\obj\cjson.o: ..\..\Module\cJSON\cJSON.c
+.\flash\obj\cjson.o: C:\Users\imwan\AppData\Local\Keil_v5\ARM\ARMCC\Bin\..\include\string.h
+.\flash\obj\cjson.o: C:\Users\imwan\AppData\Local\Keil_v5\ARM\ARMCC\Bin\..\include\stdio.h
+.\flash\obj\cjson.o: C:\Users\imwan\AppData\Local\Keil_v5\ARM\ARMCC\Bin\..\include\math.h
+.\flash\obj\cjson.o: C:\Users\imwan\AppData\Local\Keil_v5\ARM\ARMCC\Bin\..\include\stdlib.h
+.\flash\obj\cjson.o: C:\Users\imwan\AppData\Local\Keil_v5\ARM\ARMCC\Bin\..\include\float.h
+.\flash\obj\cjson.o: C:\Users\imwan\AppData\Local\Keil_v5\ARM\ARMCC\Bin\..\include\limits.h
+.\flash\obj\cjson.o: C:\Users\imwan\AppData\Local\Keil_v5\ARM\ARMCC\Bin\..\include\ctype.h
+.\flash\obj\cjson.o: ..\..\Module\cJSON\cJSON.h
+.\flash\obj\cjson.o: C:\Users\imwan\AppData\Local\Keil_v5\ARM\ARMCC\Bin\..\include\stddef.h
+.\flash\obj\cjson.o: ..\..\Module\MemPool\poolchunk.h
+.\flash\obj\cjson.o: ..\..\Module\MemPool\list\list_pool_chunk.h

@@ -1,0 +1,12 @@
+.\flash\obj\inffast.o: ..\..\Module\ZLIB\inffast.c
+.\flash\obj\inffast.o: ..\..\Module\ZLIB\zutil.h
+.\flash\obj\inffast.o: ..\..\Module\ZLIB\zlib.h
+.\flash\obj\inffast.o: ..\..\Module\ZLIB\zconf.h
+.\flash\obj\inffast.o: C:\Users\imwan\AppData\Local\Keil_v5\ARM\ARMCC\Bin\..\include\stdlib.h
+.\flash\obj\inffast.o: C:\Users\imwan\AppData\Local\Keil_v5\ARM\ARMCC\Bin\..\include\stddef.h
+.\flash\obj\inffast.o: C:\Users\imwan\AppData\Local\Keil_v5\ARM\ARMCC\Bin\..\include\limits.h
+.\flash\obj\inffast.o: C:\Users\imwan\AppData\Local\Keil_v5\ARM\ARMCC\Bin\..\include\stdarg.h
+.\flash\obj\inffast.o: C:\Users\imwan\AppData\Local\Keil_v5\ARM\ARMCC\Bin\..\include\string.h
+.\flash\obj\inffast.o: ..\..\Module\ZLIB\inftrees.h
+.\flash\obj\inffast.o: ..\..\Module\ZLIB\inflate.h
+.\flash\obj\inffast.o: ..\..\Module\ZLIB\inffast.h

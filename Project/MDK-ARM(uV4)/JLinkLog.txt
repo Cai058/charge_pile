@@ -1,0 +1,71 @@
+T49A4 000:008.759   SEGGER J-Link V8.88 Log File
+T49A4 000:009.238   DLL Compiled: Nov 19 2025 12:57:46
+T49A4 000:009.247   Logging started @ 2026-03-10 01:22
+T49A4 000:009.256   Process: C:\Users\imwan\AppData\Local\Keil_v5\UV4\UV4.exe
+T49A4 000:009.275 - 9.265ms 
+T49A4 000:009.289 JLINK_SetWarnOutHandler(...)
+T49A4 000:009.301 - 0.014ms 
+T49A4 000:009.313 JLINK_OpenEx(...)
+T49A4 000:013.839   Firmware: J-Link V9 compiled May  7 2021 16:26:12
+T49A4 000:014.469   Firmware: J-Link V9 compiled May  7 2021 16:26:12
+T49A4 000:015.320   Decompressing FW timestamp took 291 us
+T49A4 000:020.864   Hardware: V9.20
+T49A4 000:020.883   S/N: 4294967295
+T49A4 000:020.896   OEM: SEGGER
+T49A4 000:020.909   Feature(s): RDI, FlashBP, FlashDL, JFlash, GDB
+T49A4 000:021.339   Bootloader: (FW returned invalid version)
+T49A4 000:021.898   TELNET listener socket opened on port 19021
+T49A4 000:022.106   WEBSRV WEBSRV_Init(): Starting webserver thread(s)
+T49A4 000:022.289   WEBSRV Webserver running on local port 19080
+T49A4 000:022.462   Looking for J-Link GUI Server exe at: C:\Users\imwan\AppData\Local\Keil_v5\ARM\Segger\JLinkGUIServer.exe
+T49A4 000:022.687   Looking for J-Link GUI Server exe at: C:\Program Files\SEGGER\JLink_V888\JLinkGUIServer.exe
+T49A4 000:022.750   Forking J-Link GUI Server: C:\Program Files\SEGGER\JLink_V888\JLinkGUIServer.exe
+T49A4 000:295.391   J-Link GUI Server info: "J-Link GUI server V8.88 "
+T49A4 000:303.040 - 293.717ms returns "O.K."
+T49A4 000:303.086 JLINK_GetEmuCaps()
+T49A4 000:303.099 - 0.009ms returns 0xB9FF7BBF
+T49A4 000:303.116 JLINK_TIF_GetAvailable(...)
+T49A4 000:303.260 - 0.145ms 
+T49A4 000:303.284 JLINK_SetErrorOutHandler(...)
+T49A4 000:303.294 - 0.009ms 
+T49A4 000:303.859 JLINK_ExecCommand("ProjectFile = "D:\code\nkd_charging_station_project\Project\MDK-ARM(uV4)\JLinkSettings.ini"", ...). 
+T49A4 000:360.284   Ref file found at: C:\Users\imwan\AppData\Local\Keil_v5\ARM\Segger\JLinkDevices.ref
+T49A4 000:360.558   REF file references invalid XML file: C:\Program Files\SEGGER\JLink_V888\JLinkDevices.xml
+T49A4 000:361.729 - 57.872ms returns 0x00
+T49A4 000:363.852 JLINK_ExecCommand("Device = STM32F429IITx", ...). 
+T49A4 000:367.096   Flash bank @ 0x90000000: SFL: Parsing sectorization info from ELF file
+T49A4 000:367.120     FlashDevice.SectorInfo[0]: .SectorSize = 0x00010000, .SectorStartAddr = 0x00000000
+T49A4 000:373.194   Device "STM32F429II" selected.
+T49A4 000:373.572 - 9.693ms returns 0x00
+T49A4 000:373.593 JLINK_ExecCommand("DisableConnectionTimeout", ...). 
+T49A4 000:373.613   ERROR: Unknown command
+T49A4 000:373.627 - 0.023ms returns 0x01
+T49A4 000:373.637 JLINK_GetHardwareVersion()
+T49A4 000:373.647 - 0.009ms returns 92000
+T49A4 000:373.656 JLINK_GetDLLVersion()
+T49A4 000:373.665 - 0.008ms returns 88800
+T49A4 000:373.675 JLINK_GetOEMString(...)
+T49A4 000:373.691 JLINK_GetFirmwareString(...)
+T49A4 000:373.699 - 0.008ms 
+T49A4 000:378.405 JLINK_GetDLLVersion()
+T49A4 000:378.438 - 0.034ms returns 88800
+T49A4 000:378.448 JLINK_GetCompileDateTime()
+T49A4 000:378.457 - 0.008ms 
+T49A4 000:379.906 JLINK_GetFirmwareString(...)
+T49A4 000:379.928 - 0.021ms 
+T49A4 000:381.350 JLINK_GetHardwareVersion()
+T49A4 000:381.366 - 0.016ms returns 92000
+T49A4 000:382.754 JLINK_GetSN()
+T49A4 000:382.770 - 0.016ms returns -1
+T49A4 000:382.781 JLINK_GetOEMString(...)
+T49A4 000:386.313 JLINK_TIF_Select(JLINKARM_TIF_SWD)
+T49A4 000:386.768 - 0.467ms returns 0x00
+T49A4 000:386.801 JLINK_HasError()
+T49A4 000:386.827 JLINK_SetSpeed(1000)
+T49A4 000:386.891 - 0.067ms 
+T49A4 000:386.908 JLINK_GetId()
+T49A4 000:387.105 - 0.196ms returns 0x00000000
+T49A4 001:607.696 JLINK_Close()
+T49A4 001:622.347 - 14.648ms
+T49A4 001:622.393   
+T49A4 001:622.403   Closed

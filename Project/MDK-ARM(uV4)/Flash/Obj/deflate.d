@@ -1,0 +1,10 @@
+.\flash\obj\deflate.o: ..\..\Module\ZLIB\deflate.c
+.\flash\obj\deflate.o: ..\..\Module\ZLIB\deflate.h
+.\flash\obj\deflate.o: ..\..\Module\ZLIB\zutil.h
+.\flash\obj\deflate.o: ..\..\Module\ZLIB\zlib.h
+.\flash\obj\deflate.o: ..\..\Module\ZLIB\zconf.h
+.\flash\obj\deflate.o: C:\Users\imwan\AppData\Local\Keil_v5\ARM\ARMCC\Bin\..\include\stdlib.h
+.\flash\obj\deflate.o: C:\Users\imwan\AppData\Local\Keil_v5\ARM\ARMCC\Bin\..\include\stddef.h
+.\flash\obj\deflate.o: C:\Users\imwan\AppData\Local\Keil_v5\ARM\ARMCC\Bin\..\include\limits.h
+.\flash\obj\deflate.o: C:\Users\imwan\AppData\Local\Keil_v5\ARM\ARMCC\Bin\..\include\stdarg.h
+.\flash\obj\deflate.o: C:\Users\imwan\AppData\Local\Keil_v5\ARM\ARMCC\Bin\..\include\string.h

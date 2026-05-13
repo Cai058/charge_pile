@@ -1,0 +1,12 @@
+.\flash\obj\zutil.o: ..\..\Module\ZLIB\zutil.c
+.\flash\obj\zutil.o: ..\..\Module\ZLIB\zutil.h
+.\flash\obj\zutil.o: ..\..\Module\ZLIB\zlib.h
+.\flash\obj\zutil.o: ..\..\Module\ZLIB\zconf.h
+.\flash\obj\zutil.o: C:\Users\imwan\AppData\Local\Keil_v5\ARM\ARMCC\Bin\..\include\stdlib.h
+.\flash\obj\zutil.o: C:\Users\imwan\AppData\Local\Keil_v5\ARM\ARMCC\Bin\..\include\stddef.h
+.\flash\obj\zutil.o: C:\Users\imwan\AppData\Local\Keil_v5\ARM\ARMCC\Bin\..\include\limits.h
+.\flash\obj\zutil.o: C:\Users\imwan\AppData\Local\Keil_v5\ARM\ARMCC\Bin\..\include\stdarg.h
+.\flash\obj\zutil.o: C:\Users\imwan\AppData\Local\Keil_v5\ARM\ARMCC\Bin\..\include\string.h
+.\flash\obj\zutil.o: ..\..\Module\ZLIB\gzguts.h
+.\flash\obj\zutil.o: C:\Users\imwan\AppData\Local\Keil_v5\ARM\ARMCC\Bin\..\include\stdio.h
+.\flash\obj\zutil.o: C:\Users\imwan\AppData\Local\Keil_v5\ARM\ARMCC\Bin\..\include\errno.h

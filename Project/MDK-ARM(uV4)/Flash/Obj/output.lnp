@@ -1,0 +1,25 @@
+--cpu=Cortex-M4.fp.sp
+".\flash\obj\main.o"
+".\flash\obj\retarget.o"
+".\flash\obj\file_config.o"
+".\flash\obj\rtx_conf_cm.o"
+".\flash\obj\systemtask.o"
+".\flash\obj\stm32f4flash.o"
+".\flash\obj\taskanalysisconf.o"
+".\flash\obj\tasksavedevicedata.o"
+".\flash\obj\taskgprssendrecv.o"
+".\flash\obj\taskcalibrationtime.o"
+".\flash\obj\taskdebuguart.o"
+".\flash\obj\taskoperation_485.o"
+".\flash\obj\taskfeedwatchdog.o"
+".\flash\obj\taskadscope.o"
+".\flash\obj\taskeventrecord.o"
+".\flash\obj\taskrecognition.o"
+".\flash\obj\tasklcd.o"
+".\flash\obj\task_test_thread.o"
+".\flash\obj\taskdidoai_temp.o"
+".\Flash\Lib\output.lib"
+--strict --scatter ".\Flash\Obj\output.sct"
+--summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
+--info sizes --info totals --info unused --info veneers
+--list ".\Flash\List\output.map" -o .\Flash\Obj\output.axf

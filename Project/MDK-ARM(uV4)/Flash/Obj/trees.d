@@ -1,0 +1,11 @@
+.\flash\obj\trees.o: ..\..\Module\ZLIB\trees.c
+.\flash\obj\trees.o: ..\..\Module\ZLIB\deflate.h
+.\flash\obj\trees.o: ..\..\Module\ZLIB\zutil.h
+.\flash\obj\trees.o: ..\..\Module\ZLIB\zlib.h
+.\flash\obj\trees.o: ..\..\Module\ZLIB\zconf.h
+.\flash\obj\trees.o: C:\Users\imwan\AppData\Local\Keil_v5\ARM\ARMCC\Bin\..\include\stdlib.h
+.\flash\obj\trees.o: C:\Users\imwan\AppData\Local\Keil_v5\ARM\ARMCC\Bin\..\include\stddef.h
+.\flash\obj\trees.o: C:\Users\imwan\AppData\Local\Keil_v5\ARM\ARMCC\Bin\..\include\limits.h
+.\flash\obj\trees.o: C:\Users\imwan\AppData\Local\Keil_v5\ARM\ARMCC\Bin\..\include\stdarg.h
+.\flash\obj\trees.o: C:\Users\imwan\AppData\Local\Keil_v5\ARM\ARMCC\Bin\..\include\string.h
+.\flash\obj\trees.o: ..\..\Module\ZLIB\trees.h

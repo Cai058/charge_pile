@@ -1,0 +1,11 @@
+.\flash\obj\mqttpacket.o: ..\..\Module\MQTT\MQTTPacket.c
+.\flash\obj\mqttpacket.o: ..\..\Module\MQTT\StackTrace.h
+.\flash\obj\mqttpacket.o: C:\Users\imwan\AppData\Local\Keil_v5\ARM\ARMCC\Bin\..\include\stdio.h
+.\flash\obj\mqttpacket.o: ..\..\Module\MQTT\MQTTPacket.h
+.\flash\obj\mqttpacket.o: ..\..\Module\MQTT\MQTTConnect.h
+.\flash\obj\mqttpacket.o: ..\..\Module\MQTT\MQTTPublish.h
+.\flash\obj\mqttpacket.o: ..\..\Module\MQTT\MQTTSubscribe.h
+.\flash\obj\mqttpacket.o: ..\..\Module\MQTT\MQTTUnsubscribe.h
+.\flash\obj\mqttpacket.o: ..\..\Module\MQTT\MQTTFormat.h
+.\flash\obj\mqttpacket.o: ..\..\Module\MQTT\MQTTPacket.h
+.\flash\obj\mqttpacket.o: C:\Users\imwan\AppData\Local\Keil_v5\ARM\ARMCC\Bin\..\include\string.h

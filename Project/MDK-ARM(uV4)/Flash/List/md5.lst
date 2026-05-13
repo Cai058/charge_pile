@@ -1,0 +1,370 @@
+L 1 "..\..\Module\MD5\md5.c"
+N#include "md5.h"
+L 1 "..\..\Module\MD5\md5.h" 1
+N/*
+N **********************************************************************
+N ** md5.h -- Header file for implementation of MD5                   **
+N ** RSA Data Security, Inc. MD5 Message Digest Algorithm             **
+N ** Created: 2/17/90 RLR                                             **
+N ** Revised: 12/27/90 SRD,AJ,BSK,JT Reference C version              **
+N ** Revised (for MD5): RLR 4/27/91                                   **
+N **   -- G modified to have y&~z instead of y&z                      **
+N **   -- FF, GG, HH modified to add in last register done            **
+N **   -- Access pattern: round 2 works mod 5, round 3 works mod 3    **
+N **   -- distinct additive constant for each step                    **
+N **   -- round 4 added, working mod 7                                **
+N **********************************************************************
+N */
+N/*
+N **********************************************************************
+N ** Copyright (C) 1990, RSA Data Security, Inc. All rights reserved. **
+N **                                                                  **
+N ** License to copy and use this software is granted provided that   **
+N ** it is identified as the "RSA Data Security, Inc. MD5 Message     **
+N ** Digest Algorithm" in all material mentioning or referencing this **
+N ** software or this function.                                       **
+N **                                                                  **
+N ** License is also granted to make and use derivative works         **
+N ** provided that such works are identified as "derived from the RSA **
+N ** Data Security, Inc. MD5 Message Digest Algorithm" in all         **
+N ** material mentioning or referencing the derived work.             **
+N **                                                                  **
+N ** RSA Data Security, Inc. makes no representations concerning      **
+N ** either the merchantability of this software or the suitability   **
+N ** of this software for any particular purpose.  It is provided "as **
+N ** is" without express or implied warranty of any kind.             **
+N **                                                                  **
+N ** These notices must be retained in any copies of any part of this **
+N ** documentation and/or software.                                   **
+N **********************************************************************
+N */
+N/* typedef a 32 bit type */
+Ntypedef unsigned long int UINT4;
+N/* Data structure for MD5 (Message Digest) computation */
+Ntypedef struct {
+N  UINT4 i[2];                   /* number of _bits_ handled mod 2^64 */
+N  UINT4 buf[4];                                    /* scratch buffer */
+N  unsigned char in[64];                              /* input buffer */
+N  unsigned char digest[16];     /* actual digest after MD5Final call */
+N} MD5_CTX;
+Nvoid MD5Init (MD5_CTX *mdContext);
+N
+Nvoid MD5Update (MD5_CTX *mdContext, unsigned char *inBuf, unsigned int inLen);
+Nvoid MD5Final (MD5_CTX *mdContext);
+N/*
+N **********************************************************************
+N ** End of md5.h                                                     **
+N ******************************* (cut) ********************************
+N */
+N
+L 2 "..\..\Module\MD5\md5.c" 2
+N/*
+N **********************************************************************
+N ** md5.c                                                            **
+N ** RSA Data Security, Inc. MD5 Message Digest Algorithm             **
+N ** Created: 2/17/90 RLR                                             **
+N ** Revised: 1/91 SRD,AJ,BSK,JT Reference C Version                  **
+N **********************************************************************
+N */
+N/*
+N **********************************************************************
+N ** Copyright (C) 1990, RSA Data Security, Inc. All rights reserved. **
+N **                                                                  **
+N ** License to copy and use this software is granted provided that   **
+N ** it is identified as the "RSA Data Security, Inc. MD5 Message     **
+N ** Digest Algorithm" in all material mentioning or referencing this **
+N ** software or this function.                                       **
+N **                                                                  **
+N ** License is also granted to make and use derivative works         **
+N ** provided that such works are identified as "derived from the RSA **
+N ** Data Security, Inc. MD5 Message Digest Algorithm" in all         **
+N ** material mentioning or referencing the derived work.             **
+N **                                                                  **
+N ** RSA Data Security, Inc. makes no representations concerning      **
+N ** either the merchantability of this software or the suitability   **
+N ** of this software for any particular purpose.  It is provided "as **
+N ** is" without express or implied warranty of any kind.             **
+N **                                                                  **
+N ** These notices must be retained in any copies of any part of this **
+N ** documentation and/or software.                                   **
+N **********************************************************************
+N */
+N/* -- include the following line if the md5.h header file is separate -- */
+N/* #include "md5.h" */
+N/* forward declaration */
+Nstatic void Transform (UINT4 *buf, UINT4 *in);
+Nstatic unsigned char PADDING[64] = {
+N  0x80, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+N  0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+N  0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+N  0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+N  0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+N  0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+N  0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+N  0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+N};
+N/* F, G and H are basic MD5 functions: selection, majority, parity */
+N#define F(x, y, z) (((x) & (y)) | ((~x) & (z)))
+N#define G(x, y, z) (((x) & (z)) | ((y) & (~z)))
+N#define H(x, y, z) ((x) ^ (y) ^ (z))
+N#define I(x, y, z) ((y) ^ ((x) | (~z))) 
+N/* ROTATE_LEFT rotates x left n bits */
+N#define ROTATE_LEFT(x, n) (((x) << (n)) | ((x) >> (32-(n))))
+N/* FF, GG, HH, and II transformations for rounds 1, 2, 3, and 4 */
+N/* Rotation is separate from addition to prevent recomputation */
+N#define FF(a, b, c, d, x, s, ac) \
+N  {(a) += F ((b), (c), (d)) + (x) + (UINT4)(ac); \
+N   (a) = ROTATE_LEFT ((a), (s)); \
+N   (a) += (b); \
+N  }
+X#define FF(a, b, c, d, x, s, ac)   {(a) += F ((b), (c), (d)) + (x) + (UINT4)(ac);    (a) = ROTATE_LEFT ((a), (s));    (a) += (b);   }
+N#define GG(a, b, c, d, x, s, ac) \
+N  {(a) += G ((b), (c), (d)) + (x) + (UINT4)(ac); \
+N   (a) = ROTATE_LEFT ((a), (s)); \
+N   (a) += (b); \
+N  }
+X#define GG(a, b, c, d, x, s, ac)   {(a) += G ((b), (c), (d)) + (x) + (UINT4)(ac);    (a) = ROTATE_LEFT ((a), (s));    (a) += (b);   }
+N#define HH(a, b, c, d, x, s, ac) \
+N  {(a) += H ((b), (c), (d)) + (x) + (UINT4)(ac); \
+N   (a) = ROTATE_LEFT ((a), (s)); \
+N   (a) += (b); \
+N  }
+X#define HH(a, b, c, d, x, s, ac)   {(a) += H ((b), (c), (d)) + (x) + (UINT4)(ac);    (a) = ROTATE_LEFT ((a), (s));    (a) += (b);   }
+N#define II(a, b, c, d, x, s, ac) \
+N  {(a) += I ((b), (c), (d)) + (x) + (UINT4)(ac); \
+N   (a) = ROTATE_LEFT ((a), (s)); \
+N   (a) += (b); \
+N  }
+X#define II(a, b, c, d, x, s, ac)   {(a) += I ((b), (c), (d)) + (x) + (UINT4)(ac);    (a) = ROTATE_LEFT ((a), (s));    (a) += (b);   }
+Nvoid MD5Init (MD5_CTX *mdContext)
+N{
+N  mdContext->i[0] = mdContext->i[1] = (UINT4)0;
+N  /* Load magic initialization constants.
+N   */
+N  mdContext->buf[0] = (UINT4)0x67452301;
+N  mdContext->buf[1] = (UINT4)0xefcdab89;
+N  mdContext->buf[2] = (UINT4)0x98badcfe;
+N  mdContext->buf[3] = (UINT4)0x10325476;
+N}
+Nvoid MD5Update (MD5_CTX *mdContext, unsigned char *inBuf, unsigned int inLen)
+N{
+N  UINT4 in[16];
+N  int mdi;
+N  unsigned int i, ii;
+N  /* compute number of bytes mod 64 */
+N  mdi = (int)((mdContext->i[0] >> 3) & 0x3F);
+N  /* update number of bits */
+N  if ((mdContext->i[0] + ((UINT4)inLen << 3)) < mdContext->i[0])
+N    mdContext->i[1]++;
+N  mdContext->i[0] += ((UINT4)inLen << 3);
+N  mdContext->i[1] += ((UINT4)inLen >> 29);
+N  while (inLen--) {
+N    /* add new character to buffer, increment mdi */
+N    mdContext->in[mdi++] = *inBuf++;
+N    /* transform if necessary */
+N    if (mdi == 0x40) {
+N      for (i = 0, ii = 0; i < 16; i++, ii += 4)
+N        in[i] = (((UINT4)mdContext->in[ii+3]) << 24) |
+N                (((UINT4)mdContext->in[ii+2]) << 16) |
+N                (((UINT4)mdContext->in[ii+1]) << 8) |
+N                ((UINT4)mdContext->in[ii]);
+N      Transform (mdContext->buf, in);
+N      mdi = 0;
+N    }
+N  }
+N}
+Nvoid MD5Final (MD5_CTX *mdContext)
+N{
+N  UINT4 in[16];
+N  int mdi;
+N  unsigned int i, ii;
+N  unsigned int padLen;
+N  /* save number of bits */
+N  in[14] = mdContext->i[0];
+N  in[15] = mdContext->i[1];
+N  /* compute number of bytes mod 64 */
+N  mdi = (int)((mdContext->i[0] >> 3) & 0x3F);
+N  /* pad out to 56 mod 64 */
+N  padLen = (mdi < 56) ? (56 - mdi) : (120 - mdi);
+N  MD5Update (mdContext, PADDING, padLen);
+N  /* append length in bits and transform */
+N  for (i = 0, ii = 0; i < 14; i++, ii += 4)
+N    in[i] = (((UINT4)mdContext->in[ii+3]) << 24) |
+N            (((UINT4)mdContext->in[ii+2]) << 16) |
+N            (((UINT4)mdContext->in[ii+1]) << 8) |
+N            ((UINT4)mdContext->in[ii]);
+N  Transform (mdContext->buf, in);
+N  /* store buffer in digest */
+N  for (i = 0, ii = 0; i < 4; i++, ii += 4) {
+N    mdContext->digest[ii] = (unsigned char)(mdContext->buf[i] & 0xFF);
+N    mdContext->digest[ii+1] =
+N      (unsigned char)((mdContext->buf[i] >> 8) & 0xFF);
+N    mdContext->digest[ii+2] =
+N      (unsigned char)((mdContext->buf[i] >> 16) & 0xFF);
+N    mdContext->digest[ii+3] =
+N      (unsigned char)((mdContext->buf[i] >> 24) & 0xFF);
+N  }
+N}
+N/* Basic MD5 step. Transform buf based on in.
+N */
+Nstatic void Transform (UINT4 *buf, UINT4 *in)
+N{
+N  UINT4 a = buf[0], b = buf[1], c = buf[2], d = buf[3];
+N  /* Round 1 */
+N#define S11 7
+N#define S12 12
+N#define S13 17
+N#define S14 22
+N  FF ( a, b, c, d, in[ 0], S11, 3614090360); /* 1 */
+X  {(a) += ((((b)) & ((c))) | ((~(b)) & ((d)))) + (in[ 0]) + (UINT4)(3614090360); (a) = ((((a)) << ((7))) | (((a)) >> (32-((7))))); (a) += (b); };  
+N  FF ( d, a, b, c, in[ 1], S12, 3905402710); /* 2 */
+X  {(d) += ((((a)) & ((b))) | ((~(a)) & ((c)))) + (in[ 1]) + (UINT4)(3905402710); (d) = ((((d)) << ((12))) | (((d)) >> (32-((12))))); (d) += (a); };  
+N  FF ( c, d, a, b, in[ 2], S13,  606105819); /* 3 */
+X  {(c) += ((((d)) & ((a))) | ((~(d)) & ((b)))) + (in[ 2]) + (UINT4)(606105819); (c) = ((((c)) << ((17))) | (((c)) >> (32-((17))))); (c) += (d); };  
+N  FF ( b, c, d, a, in[ 3], S14, 3250441966); /* 4 */
+X  {(b) += ((((c)) & ((d))) | ((~(c)) & ((a)))) + (in[ 3]) + (UINT4)(3250441966); (b) = ((((b)) << ((22))) | (((b)) >> (32-((22))))); (b) += (c); };  
+N  FF ( a, b, c, d, in[ 4], S11, 4118548399); /* 5 */
+X  {(a) += ((((b)) & ((c))) | ((~(b)) & ((d)))) + (in[ 4]) + (UINT4)(4118548399); (a) = ((((a)) << ((7))) | (((a)) >> (32-((7))))); (a) += (b); };  
+N  FF ( d, a, b, c, in[ 5], S12, 1200080426); /* 6 */
+X  {(d) += ((((a)) & ((b))) | ((~(a)) & ((c)))) + (in[ 5]) + (UINT4)(1200080426); (d) = ((((d)) << ((12))) | (((d)) >> (32-((12))))); (d) += (a); };  
+N  FF ( c, d, a, b, in[ 6], S13, 2821735955); /* 7 */
+X  {(c) += ((((d)) & ((a))) | ((~(d)) & ((b)))) + (in[ 6]) + (UINT4)(2821735955); (c) = ((((c)) << ((17))) | (((c)) >> (32-((17))))); (c) += (d); };  
+N  FF ( b, c, d, a, in[ 7], S14, 4249261313); /* 8 */
+X  {(b) += ((((c)) & ((d))) | ((~(c)) & ((a)))) + (in[ 7]) + (UINT4)(4249261313); (b) = ((((b)) << ((22))) | (((b)) >> (32-((22))))); (b) += (c); };  
+N  FF ( a, b, c, d, in[ 8], S11, 1770035416); /* 9 */
+X  {(a) += ((((b)) & ((c))) | ((~(b)) & ((d)))) + (in[ 8]) + (UINT4)(1770035416); (a) = ((((a)) << ((7))) | (((a)) >> (32-((7))))); (a) += (b); };  
+N  FF ( d, a, b, c, in[ 9], S12, 2336552879); /* 10 */
+X  {(d) += ((((a)) & ((b))) | ((~(a)) & ((c)))) + (in[ 9]) + (UINT4)(2336552879); (d) = ((((d)) << ((12))) | (((d)) >> (32-((12))))); (d) += (a); };  
+N  FF ( c, d, a, b, in[10], S13, 4294925233); /* 11 */
+X  {(c) += ((((d)) & ((a))) | ((~(d)) & ((b)))) + (in[10]) + (UINT4)(4294925233); (c) = ((((c)) << ((17))) | (((c)) >> (32-((17))))); (c) += (d); };  
+N  FF ( b, c, d, a, in[11], S14, 2304563134); /* 12 */
+X  {(b) += ((((c)) & ((d))) | ((~(c)) & ((a)))) + (in[11]) + (UINT4)(2304563134); (b) = ((((b)) << ((22))) | (((b)) >> (32-((22))))); (b) += (c); };  
+N  FF ( a, b, c, d, in[12], S11, 1804603682); /* 13 */
+X  {(a) += ((((b)) & ((c))) | ((~(b)) & ((d)))) + (in[12]) + (UINT4)(1804603682); (a) = ((((a)) << ((7))) | (((a)) >> (32-((7))))); (a) += (b); };  
+N  FF ( d, a, b, c, in[13], S12, 4254626195); /* 14 */
+X  {(d) += ((((a)) & ((b))) | ((~(a)) & ((c)))) + (in[13]) + (UINT4)(4254626195); (d) = ((((d)) << ((12))) | (((d)) >> (32-((12))))); (d) += (a); };  
+N  FF ( c, d, a, b, in[14], S13, 2792965006); /* 15 */
+X  {(c) += ((((d)) & ((a))) | ((~(d)) & ((b)))) + (in[14]) + (UINT4)(2792965006); (c) = ((((c)) << ((17))) | (((c)) >> (32-((17))))); (c) += (d); };  
+N  FF ( b, c, d, a, in[15], S14, 1236535329); /* 16 */
+X  {(b) += ((((c)) & ((d))) | ((~(c)) & ((a)))) + (in[15]) + (UINT4)(1236535329); (b) = ((((b)) << ((22))) | (((b)) >> (32-((22))))); (b) += (c); };  
+N  /* Round 2 */
+N#define S21 5
+N#define S22 9
+N#define S23 14
+N#define S24 20
+N  GG ( a, b, c, d, in[ 1], S21, 4129170786); /* 17 */
+X  {(a) += ((((b)) & ((d))) | (((c)) & (~(d)))) + (in[ 1]) + (UINT4)(4129170786); (a) = ((((a)) << ((5))) | (((a)) >> (32-((5))))); (a) += (b); };  
+N  GG ( d, a, b, c, in[ 6], S22, 3225465664); /* 18 */
+X  {(d) += ((((a)) & ((c))) | (((b)) & (~(c)))) + (in[ 6]) + (UINT4)(3225465664); (d) = ((((d)) << ((9))) | (((d)) >> (32-((9))))); (d) += (a); };  
+N  GG ( c, d, a, b, in[11], S23,  643717713); /* 19 */
+X  {(c) += ((((d)) & ((b))) | (((a)) & (~(b)))) + (in[11]) + (UINT4)(643717713); (c) = ((((c)) << ((14))) | (((c)) >> (32-((14))))); (c) += (d); };  
+N  GG ( b, c, d, a, in[ 0], S24, 3921069994); /* 20 */
+X  {(b) += ((((c)) & ((a))) | (((d)) & (~(a)))) + (in[ 0]) + (UINT4)(3921069994); (b) = ((((b)) << ((20))) | (((b)) >> (32-((20))))); (b) += (c); };  
+N  GG ( a, b, c, d, in[ 5], S21, 3593408605); /* 21 */
+X  {(a) += ((((b)) & ((d))) | (((c)) & (~(d)))) + (in[ 5]) + (UINT4)(3593408605); (a) = ((((a)) << ((5))) | (((a)) >> (32-((5))))); (a) += (b); };  
+N  GG ( d, a, b, c, in[10], S22,   38016083); /* 22 */
+X  {(d) += ((((a)) & ((c))) | (((b)) & (~(c)))) + (in[10]) + (UINT4)(38016083); (d) = ((((d)) << ((9))) | (((d)) >> (32-((9))))); (d) += (a); };  
+N  GG ( c, d, a, b, in[15], S23, 3634488961); /* 23 */
+X  {(c) += ((((d)) & ((b))) | (((a)) & (~(b)))) + (in[15]) + (UINT4)(3634488961); (c) = ((((c)) << ((14))) | (((c)) >> (32-((14))))); (c) += (d); };  
+N  GG ( b, c, d, a, in[ 4], S24, 3889429448); /* 24 */
+X  {(b) += ((((c)) & ((a))) | (((d)) & (~(a)))) + (in[ 4]) + (UINT4)(3889429448); (b) = ((((b)) << ((20))) | (((b)) >> (32-((20))))); (b) += (c); };  
+N  GG ( a, b, c, d, in[ 9], S21,  568446438); /* 25 */
+X  {(a) += ((((b)) & ((d))) | (((c)) & (~(d)))) + (in[ 9]) + (UINT4)(568446438); (a) = ((((a)) << ((5))) | (((a)) >> (32-((5))))); (a) += (b); };  
+N  GG ( d, a, b, c, in[14], S22, 3275163606); /* 26 */
+X  {(d) += ((((a)) & ((c))) | (((b)) & (~(c)))) + (in[14]) + (UINT4)(3275163606); (d) = ((((d)) << ((9))) | (((d)) >> (32-((9))))); (d) += (a); };  
+N  GG ( c, d, a, b, in[ 3], S23, 4107603335); /* 27 */
+X  {(c) += ((((d)) & ((b))) | (((a)) & (~(b)))) + (in[ 3]) + (UINT4)(4107603335); (c) = ((((c)) << ((14))) | (((c)) >> (32-((14))))); (c) += (d); };  
+N  GG ( b, c, d, a, in[ 8], S24, 1163531501); /* 28 */
+X  {(b) += ((((c)) & ((a))) | (((d)) & (~(a)))) + (in[ 8]) + (UINT4)(1163531501); (b) = ((((b)) << ((20))) | (((b)) >> (32-((20))))); (b) += (c); };  
+N  GG ( a, b, c, d, in[13], S21, 2850285829); /* 29 */
+X  {(a) += ((((b)) & ((d))) | (((c)) & (~(d)))) + (in[13]) + (UINT4)(2850285829); (a) = ((((a)) << ((5))) | (((a)) >> (32-((5))))); (a) += (b); };  
+N  GG ( d, a, b, c, in[ 2], S22, 4243563512); /* 30 */
+X  {(d) += ((((a)) & ((c))) | (((b)) & (~(c)))) + (in[ 2]) + (UINT4)(4243563512); (d) = ((((d)) << ((9))) | (((d)) >> (32-((9))))); (d) += (a); };  
+N  GG ( c, d, a, b, in[ 7], S23, 1735328473); /* 31 */
+X  {(c) += ((((d)) & ((b))) | (((a)) & (~(b)))) + (in[ 7]) + (UINT4)(1735328473); (c) = ((((c)) << ((14))) | (((c)) >> (32-((14))))); (c) += (d); };  
+N  GG ( b, c, d, a, in[12], S24, 2368359562); /* 32 */
+X  {(b) += ((((c)) & ((a))) | (((d)) & (~(a)))) + (in[12]) + (UINT4)(2368359562); (b) = ((((b)) << ((20))) | (((b)) >> (32-((20))))); (b) += (c); };  
+N  /* Round 3 */
+N#define S31 4
+N#define S32 11
+N#define S33 16
+N#define S34 23
+N  HH ( a, b, c, d, in[ 5], S31, 4294588738); /* 33 */
+X  {(a) += (((b)) ^ ((c)) ^ ((d))) + (in[ 5]) + (UINT4)(4294588738); (a) = ((((a)) << ((4))) | (((a)) >> (32-((4))))); (a) += (b); };  
+N  HH ( d, a, b, c, in[ 8], S32, 2272392833); /* 34 */
+X  {(d) += (((a)) ^ ((b)) ^ ((c))) + (in[ 8]) + (UINT4)(2272392833); (d) = ((((d)) << ((11))) | (((d)) >> (32-((11))))); (d) += (a); };  
+N  HH ( c, d, a, b, in[11], S33, 1839030562); /* 35 */
+X  {(c) += (((d)) ^ ((a)) ^ ((b))) + (in[11]) + (UINT4)(1839030562); (c) = ((((c)) << ((16))) | (((c)) >> (32-((16))))); (c) += (d); };  
+N  HH ( b, c, d, a, in[14], S34, 4259657740); /* 36 */
+X  {(b) += (((c)) ^ ((d)) ^ ((a))) + (in[14]) + (UINT4)(4259657740); (b) = ((((b)) << ((23))) | (((b)) >> (32-((23))))); (b) += (c); };  
+N  HH ( a, b, c, d, in[ 1], S31, 2763975236); /* 37 */
+X  {(a) += (((b)) ^ ((c)) ^ ((d))) + (in[ 1]) + (UINT4)(2763975236); (a) = ((((a)) << ((4))) | (((a)) >> (32-((4))))); (a) += (b); };  
+N  HH ( d, a, b, c, in[ 4], S32, 1272893353); /* 38 */
+X  {(d) += (((a)) ^ ((b)) ^ ((c))) + (in[ 4]) + (UINT4)(1272893353); (d) = ((((d)) << ((11))) | (((d)) >> (32-((11))))); (d) += (a); };  
+N  HH ( c, d, a, b, in[ 7], S33, 4139469664); /* 39 */
+X  {(c) += (((d)) ^ ((a)) ^ ((b))) + (in[ 7]) + (UINT4)(4139469664); (c) = ((((c)) << ((16))) | (((c)) >> (32-((16))))); (c) += (d); };  
+N  HH ( b, c, d, a, in[10], S34, 3200236656); /* 40 */
+X  {(b) += (((c)) ^ ((d)) ^ ((a))) + (in[10]) + (UINT4)(3200236656); (b) = ((((b)) << ((23))) | (((b)) >> (32-((23))))); (b) += (c); };  
+N  HH ( a, b, c, d, in[13], S31,  681279174); /* 41 */
+X  {(a) += (((b)) ^ ((c)) ^ ((d))) + (in[13]) + (UINT4)(681279174); (a) = ((((a)) << ((4))) | (((a)) >> (32-((4))))); (a) += (b); };  
+N  HH ( d, a, b, c, in[ 0], S32, 3936430074); /* 42 */
+X  {(d) += (((a)) ^ ((b)) ^ ((c))) + (in[ 0]) + (UINT4)(3936430074); (d) = ((((d)) << ((11))) | (((d)) >> (32-((11))))); (d) += (a); };  
+N  HH ( c, d, a, b, in[ 3], S33, 3572445317); /* 43 */
+X  {(c) += (((d)) ^ ((a)) ^ ((b))) + (in[ 3]) + (UINT4)(3572445317); (c) = ((((c)) << ((16))) | (((c)) >> (32-((16))))); (c) += (d); };  
+N  HH ( b, c, d, a, in[ 6], S34,   76029189); /* 44 */
+X  {(b) += (((c)) ^ ((d)) ^ ((a))) + (in[ 6]) + (UINT4)(76029189); (b) = ((((b)) << ((23))) | (((b)) >> (32-((23))))); (b) += (c); };  
+N  HH ( a, b, c, d, in[ 9], S31, 3654602809); /* 45 */
+X  {(a) += (((b)) ^ ((c)) ^ ((d))) + (in[ 9]) + (UINT4)(3654602809); (a) = ((((a)) << ((4))) | (((a)) >> (32-((4))))); (a) += (b); };  
+N  HH ( d, a, b, c, in[12], S32, 3873151461); /* 46 */
+X  {(d) += (((a)) ^ ((b)) ^ ((c))) + (in[12]) + (UINT4)(3873151461); (d) = ((((d)) << ((11))) | (((d)) >> (32-((11))))); (d) += (a); };  
+N  HH ( c, d, a, b, in[15], S33,  530742520); /* 47 */
+X  {(c) += (((d)) ^ ((a)) ^ ((b))) + (in[15]) + (UINT4)(530742520); (c) = ((((c)) << ((16))) | (((c)) >> (32-((16))))); (c) += (d); };  
+N  HH ( b, c, d, a, in[ 2], S34, 3299628645); /* 48 */
+X  {(b) += (((c)) ^ ((d)) ^ ((a))) + (in[ 2]) + (UINT4)(3299628645); (b) = ((((b)) << ((23))) | (((b)) >> (32-((23))))); (b) += (c); };  
+N  /* Round 4 */
+N#define S41 6
+N#define S42 10
+N#define S43 15
+N#define S44 21
+N  II ( a, b, c, d, in[ 0], S41, 4096336452); /* 49 */
+X  {(a) += (((c)) ^ (((b)) | (~(d)))) + (in[ 0]) + (UINT4)(4096336452); (a) = ((((a)) << ((6))) | (((a)) >> (32-((6))))); (a) += (b); };  
+N  II ( d, a, b, c, in[ 7], S42, 1126891415); /* 50 */
+X  {(d) += (((b)) ^ (((a)) | (~(c)))) + (in[ 7]) + (UINT4)(1126891415); (d) = ((((d)) << ((10))) | (((d)) >> (32-((10))))); (d) += (a); };  
+N  II ( c, d, a, b, in[14], S43, 2878612391); /* 51 */
+X  {(c) += (((a)) ^ (((d)) | (~(b)))) + (in[14]) + (UINT4)(2878612391); (c) = ((((c)) << ((15))) | (((c)) >> (32-((15))))); (c) += (d); };  
+N  II ( b, c, d, a, in[ 5], S44, 4237533241); /* 52 */
+X  {(b) += (((d)) ^ (((c)) | (~(a)))) + (in[ 5]) + (UINT4)(4237533241); (b) = ((((b)) << ((21))) | (((b)) >> (32-((21))))); (b) += (c); };  
+N  II ( a, b, c, d, in[12], S41, 1700485571); /* 53 */
+X  {(a) += (((c)) ^ (((b)) | (~(d)))) + (in[12]) + (UINT4)(1700485571); (a) = ((((a)) << ((6))) | (((a)) >> (32-((6))))); (a) += (b); };  
+N  II ( d, a, b, c, in[ 3], S42, 2399980690); /* 54 */
+X  {(d) += (((b)) ^ (((a)) | (~(c)))) + (in[ 3]) + (UINT4)(2399980690); (d) = ((((d)) << ((10))) | (((d)) >> (32-((10))))); (d) += (a); };  
+N  II ( c, d, a, b, in[10], S43, 4293915773); /* 55 */
+X  {(c) += (((a)) ^ (((d)) | (~(b)))) + (in[10]) + (UINT4)(4293915773); (c) = ((((c)) << ((15))) | (((c)) >> (32-((15))))); (c) += (d); };  
+N  II ( b, c, d, a, in[ 1], S44, 2240044497); /* 56 */
+X  {(b) += (((d)) ^ (((c)) | (~(a)))) + (in[ 1]) + (UINT4)(2240044497); (b) = ((((b)) << ((21))) | (((b)) >> (32-((21))))); (b) += (c); };  
+N  II ( a, b, c, d, in[ 8], S41, 1873313359); /* 57 */
+X  {(a) += (((c)) ^ (((b)) | (~(d)))) + (in[ 8]) + (UINT4)(1873313359); (a) = ((((a)) << ((6))) | (((a)) >> (32-((6))))); (a) += (b); };  
+N  II ( d, a, b, c, in[15], S42, 4264355552); /* 58 */
+X  {(d) += (((b)) ^ (((a)) | (~(c)))) + (in[15]) + (UINT4)(4264355552); (d) = ((((d)) << ((10))) | (((d)) >> (32-((10))))); (d) += (a); };  
+N  II ( c, d, a, b, in[ 6], S43, 2734768916); /* 59 */
+X  {(c) += (((a)) ^ (((d)) | (~(b)))) + (in[ 6]) + (UINT4)(2734768916); (c) = ((((c)) << ((15))) | (((c)) >> (32-((15))))); (c) += (d); };  
+N  II ( b, c, d, a, in[13], S44, 1309151649); /* 60 */
+X  {(b) += (((d)) ^ (((c)) | (~(a)))) + (in[13]) + (UINT4)(1309151649); (b) = ((((b)) << ((21))) | (((b)) >> (32-((21))))); (b) += (c); };  
+N  II ( a, b, c, d, in[ 4], S41, 4149444226); /* 61 */
+X  {(a) += (((c)) ^ (((b)) | (~(d)))) + (in[ 4]) + (UINT4)(4149444226); (a) = ((((a)) << ((6))) | (((a)) >> (32-((6))))); (a) += (b); };  
+N  II ( d, a, b, c, in[11], S42, 3174756917); /* 62 */
+X  {(d) += (((b)) ^ (((a)) | (~(c)))) + (in[11]) + (UINT4)(3174756917); (d) = ((((d)) << ((10))) | (((d)) >> (32-((10))))); (d) += (a); };  
+N  II ( c, d, a, b, in[ 2], S43,  718787259); /* 63 */
+X  {(c) += (((a)) ^ (((d)) | (~(b)))) + (in[ 2]) + (UINT4)(718787259); (c) = ((((c)) << ((15))) | (((c)) >> (32-((15))))); (c) += (d); };  
+N  II ( b, c, d, a, in[ 9], S44, 3951481745); /* 64 */
+X  {(b) += (((d)) ^ (((c)) | (~(a)))) + (in[ 9]) + (UINT4)(3951481745); (b) = ((((b)) << ((21))) | (((b)) >> (32-((21))))); (b) += (c); };  
+N  buf[0] += a;
+N  buf[1] += b;
+N  buf[2] += c;
+N  buf[3] += d;
+N}
+N/*
+N **********************************************************************
+N ** End of md5.c                                                     **
+N ******************************* (cut) ********************************
+N */

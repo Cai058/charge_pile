@@ -1,0 +1,9 @@
+.\flash\obj\adler32.o: ..\..\Module\ZLIB\adler32.c
+.\flash\obj\adler32.o: ..\..\Module\ZLIB\zutil.h
+.\flash\obj\adler32.o: ..\..\Module\ZLIB\zlib.h
+.\flash\obj\adler32.o: ..\..\Module\ZLIB\zconf.h
+.\flash\obj\adler32.o: C:\Users\imwan\AppData\Local\Keil_v5\ARM\ARMCC\Bin\..\include\stdlib.h
+.\flash\obj\adler32.o: C:\Users\imwan\AppData\Local\Keil_v5\ARM\ARMCC\Bin\..\include\stddef.h
+.\flash\obj\adler32.o: C:\Users\imwan\AppData\Local\Keil_v5\ARM\ARMCC\Bin\..\include\limits.h
+.\flash\obj\adler32.o: C:\Users\imwan\AppData\Local\Keil_v5\ARM\ARMCC\Bin\..\include\stdarg.h
+.\flash\obj\adler32.o: C:\Users\imwan\AppData\Local\Keil_v5\ARM\ARMCC\Bin\..\include\string.h
